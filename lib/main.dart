@@ -79,12 +79,12 @@ class _ChatScreenState extends State<ChatScreen> {
         });
       }
     } catch (e) {
-      setState(() {
-        messages.add({
-          'role': 'JARVIS',
-          'text': 'Connection failed. Please check your internet.',
-        });
-      });
+  setState(() {
+    messages.add({
+      'role': 'JARVIS',
+      'text': 'Connection error: $e',
+    });
+  });
     } finally {
       setState(() {
         loading = false;
