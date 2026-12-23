@@ -26,8 +26,12 @@ jobs:
         with:
           channel: stable
 
-      - name: Generate Android files
+      -       - name: Generate Android files
         run: flutter create --platforms=android --project-name jarvis_ai .
+
+      - name: Add Android internet permission
+        run: |
+          sed -i '/<manifest /a\    <uses-permission android:name="android.permission.INTERNET" />' android/app/src/main/AndroidManifest.xml
 
       - name: Install dependencies
         run: flutter pub get
@@ -40,4 +44,3 @@ jobs:
         with:
           name: jarvis-android-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-          
