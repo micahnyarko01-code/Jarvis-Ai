@@ -1,4 +1,5 @@
 
+
 name: Build JARVIS APK
 
 on:
@@ -26,7 +27,7 @@ jobs:
         with:
           channel: stable
 
-      -       - name: Generate Android files
+      - name: Generate Android files
         run: flutter create --platforms=android --project-name jarvis_ai .
 
       - name: Add Android internet permission
